@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanti Auguri 60 Anni!</title>
+    <style>
+        @import url('https://googleapis.com');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: #333;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Sezione 1: Schermata iniziale */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: radial-gradient(circle, #fff5f5 0%, #ffe3e3 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #d63031;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .scroll-hint {
+            margin-top: 40px;
+            font-size: 1rem;
+            color: #636e72;
+            animation: bounce 2s infinite;
+        }
+
+        /* Sezione 2: Pacco regalo e testo */
+        .gift-section {
+            min-height: 100vh;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .intro-text {
+            font-size: 1.4rem;
+            color: #2d3436;
+            max-width: 600px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* Pacco Regalo Animato */
+        .gift-box-container {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin: 20px 0;
+        }
+
+        .gift-box-container:hover {
+            transform: scale(1.1);
+        }
+
+        .gift-icon {
+            font-size: 6rem;
+            display: inline-block;
+            animation: shake 2.5s infinite;
+        }
+
+        .click-me {
+            display: block;
+            font-size: 0.9rem;
+            color: #d63031;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Il Buono Viaggio */
+        .voucher {
+            display: none;
+            background: #ffffff;
+            border: 3px dashed #d63031;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            text-align: left;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .voucher h2 {
+            text-align: center;
+            color: #d63031;
+            font-size: 1.6rem;
+            margin-top: 0;
+        }
+
+        .question-group {
+            margin-bottom: 25px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .question-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #2d3436;
+            display: block;
+        }
+
+        /* Stile Checkbox / Radio */
+        .option-label {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background: #ffeaa7;
+        }
+
+        .option-label input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d63031;
+            border-radius: 4px;
+            margin-right: 12px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .option-label input[type="checkbox"]:checked {
+            background-color: #d63031;
+        }
+
+        .option-label input[type="checkbox"]:checked::after {
+            content: '✔';
+            color: white;
+            font-size: 14px;
+            position: absolute;
+            top: -1px;
+            left: 3px;
+        }
+
+        /* Sezione Autodistruzione */
+        .self-destruct {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            text-align: center;
+            color: #d63031;
+            font-weight: 600;
+        }
+
+        #timer {
+            font-size: 2.5rem;
+            font-weight: 800;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* Messaggio Finale */
+        .final-message {
+            display: none;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0984e3;
+            margin-top: 30px;
+            animation: popIn 0.8s ease;
+        }
+
+        /* Animazioni */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 30%, 50% { transform: rotate(-8deg); }
+            20%, 40%, 60% { transform: rotate(8deg); }
+            70% { transform: rotate(0deg); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.4rem; }
+            .final-message { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Scritta grande centrale iniziale -->
+    <section class="hero">
+        <h1>Tanti auguri per i tuoi 60 anni! 🎉</h1>
+        <div class="scroll-hint">Scorri giù ↓</div>
+    </section>
+
+    <!-- 2. Testo introduttivo e Pacco Regalo -->
+    <section class="gift-section">
+        <p class="intro-text">Tanto per rimanere con lo stile familiare... un bel...</p>
+
+        <div class="gift-box-container" id="giftBox" onclick="openGift()">
+            <span class="gift-icon">🎁</span>
+            <span class="click-me" id="clickHint">Cliccami!</span>
+        </div>
+
+        <!-- 7. Scritta finale dopo la chiusura -->
+        <div class="final-message" id="finalMessage">
+            Tanti auguri super Simo! ❤️🎂
+        </div>
+
+        <!-- Il Buono -->
+        <div class="voucher" id="voucher">
+            <h2>✈️ Buono per un bel viaggio in cui potrai scegliere...</h2>
+
+            <!-- 3. La meta -->
+            <div class="question-group" data-group="meta">
+                <span class="question-title">1. La meta:</span>
+                <label class="option-label"><input type="checkbox" name="meta" value="Korea"> Korea</label>
+                <label class="option-label"><input type="checkbox" name="meta" value="Portogallo"> Portogallo</label>
+                <label class="option-label"><input type="checkbox" name="meta" value="Sud America"> Sud America</label>
+            </div>
+
+            <!-- 4. Il periodo -->
+            <div class="question-group" data-group="periodo">
+                <span class="question-title">2. Il periodo:</span>
+                <label class="option-label"><input type="checkbox" name="periodo" value="Subito"> Subito</label>
+                <label class="option-label"><input type="checkbox" name="periodo" value="L'anno prossimo"> L'anno prossimo</label>
+                <label class="option-label"><input type="checkbox" name="periodo" value="Tra 5 anni"> Tra 5 anni</label>
+            </div>
+
+            <!-- 5. Con chi viaggiare -->
+            <div class="question-group" data-group="compagnia">
+                <span class="question-title">3. Con chi viaggiare:</span>
+                <label class="option-label"><input type="checkbox" name="compagnia" value="Da sola"> Da sola</label>
+                <label class="option-label"><input type="checkbox" name="compagnia" value="Con la figlia preferita"> Con la figlia preferita</label>
+                <label class="option-label"><input type="checkbox" name="compagnia" value="Con tutta la famiglia"> Con tutta la famiglia</label>
+                <label class="option-label"><input type="checkbox" name="compagnia" value="Con i gatti"> Con i gatti</label>
+            </div>
+
+            <!-- 6. Autodistruzione -->
+            <div class="self-destruct" id="destructBox">
+                ⚠️ Il buono si autodistruggerà tra <span id="timer">5</span> secondi se non completato!
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let countdownInterval;
+        let timeLeft = 5;
+        let isOpened = false;
+        let timerStarted = false;
+
+        // Funzione per permettere una sola checkbox per gruppo
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    const groupName = this.name;
+                    document.querySelectorAll(`input[name="${groupName}"]`).forEach(other => {
+                        if (other !== this) other.checked = false;
+                    });
+                }
+            });
+        });
+
+        // Apertura del pacco regalo
+        function openGift() {
+            if (isOpened) return;
+            isOpened = true;
+
+            document.getElementById('giftBox').style.display = 'none';
+            document.getElementById('finalMessage').style.display = 'none';
+            
+            const voucher = document.getElementById('voucher');
+            voucher.style.display = 'block';
+
